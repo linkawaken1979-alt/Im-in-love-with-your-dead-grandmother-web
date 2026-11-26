@@ -1,0 +1,69 @@
+```html
+<!DOCTYPE html>
+<html lang="en-us">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>I'm in Love With Your Dead Grandmother</title>
+
+  <style>
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: #000;
+    }
+
+    #unity-canvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+      background: #000;
+    }
+  </style>
+</head>
+
+<body>
+  <canvas id="unity-canvas" tabindex="-1"></canvas>
+
+  <script>
+    const base = "https://raw.githubusercontent.com/linkawaken1979-alt/Im-in-love-with-your-dead-grandmother-web/main";
+    const jsBase = "https://raw.githack.com/linkawaken1979-alt/Im-in-love-with-your-dead-grandmother-web/main";
+    const streamingBase = "https://media.githubusercontent.com/media/linkawaken1979-alt/Im-in-love-with-your-dead-grandmother-web/main";
+
+    const loader = document.createElement("script");
+    loader.src = jsBase + "/Build/WebGL.loader.js";
+
+    loader.onload = async () => {
+      try {
+        await createUnityInstance(
+          document.querySelector("#unity-canvas"),
+          {
+            arguments: [],
+            dataUrl: base + "/Build/WebGL.data",
+            frameworkUrl: jsBase + "/Build/WebGL.framework.js",
+            codeUrl: base + "/Build/WebGL.wasm",
+            streamingAssetsUrl: streamingBase + "/StreamingAssets",
+            companyName: "Kimulators Films",
+            productName: "I'm in Love With Your Dead Grandmother",
+            productVersion: "01.01",
+            matchWebGLToCanvasSize: true
+          }
+        );
+      } catch (error) {
+        console.error("Unity startup failed:", error);
+        alert("Unity startup failed: " + error);
+      }
+    };
+
+    loader.onerror = () => {
+      alert("Failed to load Unity loader.");
+    };
+
+    document.head.appendChild(loader);
+  </script>
+</body>
+</html>
+```
